@@ -1,15 +1,10 @@
 @using Hippo.Web.Models.Settings
-@using Microsoft.Extensions.Configuration
 @using Hippo.Core.Services
 @using Microsoft.Extensions.Options
 @using System.Text.Json
-@inject IConfiguration Configuration
 @inject IUserService UserService
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
 @inject IOptions<FeatureFlagSettings> FeatureFlags
-@{
-    var maintenanceMessage = Configuration["MaintenanceMessage"];
-}
 
 <!DOCTYPE html>
 <html>
@@ -37,15 +32,7 @@
 <body>
     <div class="page-wrap">
         <header>
-            @if (!string.IsNullOrWhiteSpace(maintenanceMessage))
-            {
-                <div class="container">
-                    <div class="alert bg-warning-subtle text-warning-emphasis border-warning-subtle z-1 mb-0">
-                        <strong class="d-block">Scheduled maintenance</strong>
-                        @maintenanceMessage
-                    </div>
-                </div>
-            }
+            <partial name="_MaintenanceNotice" />
         </header>
         
         @* Main Content Area for non-react routes *@

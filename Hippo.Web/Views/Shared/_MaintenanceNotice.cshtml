@@ -1,0 +1,15 @@
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@{
+    var maintenanceMessage = Configuration["MaintenanceMessage"];
+}
+
+@if (!string.IsNullOrWhiteSpace(maintenanceMessage))
+{
+    <div class="container">
+        <div class="alert bg-warning-subtle text-warning-emphasis border-warning-subtle z-1 mb-0">
+            <strong class="d-block">Scheduled maintenance</strong>
+            @maintenanceMessage
+        </div>
+    </div>
+}
