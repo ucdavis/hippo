@@ -1,9 +1,7 @@
 @using Hippo.Web.Models.Settings
-@using Microsoft.Extensions.Configuration
 @using Hippo.Core.Services
 @using Microsoft.Extensions.Options
 @using System.Text.Json
-@inject IConfiguration Configuration
 @inject IUserService UserService
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
 @inject IOptions<FeatureFlagSettings> FeatureFlags
@@ -34,6 +32,7 @@
 <body>
     <div class="page-wrap">
         <header>
+            <partial name="_MaintenanceNotice" />
         </header>
         
         @* Main Content Area for non-react routes *@
